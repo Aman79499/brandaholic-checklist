@@ -4,7 +4,7 @@
  *****************************************************************/
 
 // ===================== CONFIG =====================
-const API_URL = 'PASTE_YOUR_WEB_APP_EXEC_URL_HERE';   // <-- Apps Script /exec URL
+const API_URL = 'https://script.google.com/macros/s/AKfycbzCcMD64pvDNVyNy90rht78hfwbzBGfWmFSBkbaOAgR7LYTNyvD-A597oTtP1nVFcrv/exec';   // <-- Apps Script /exec URL
 const BRAND = 'BRANDAHOLIC';
 const SESSION_KEY = 'bc_session';
 const AUTO_REFRESH_MS = 60000;
