@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c0b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Brandaholic">
+  <title>Brandaholic Checklist</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== SPLASH ===== -->
+  <div id="splash" class="splash">
+    <div id="signWord" class="sign" aria-label="Brandaholic"></div>
+    <div id="tagline" class="tagline">Store checklist</div>
+    <div id="loadbar" class="loadbar"><i></i></div>
+  </div>
+
+  <!-- ===== LOGIN ===== -->
+  <section id="loginScreen" class="screen hidden">
+    <div class="login-card">
+      <div class="brand-sm">BRANDAHOLIC</div>
+      <p class="muted center">Store checklist</p>
+      <label for="loginName">Your name</label>
+      <select id="loginName"><option value="">Loading…</option></select>
+      <label for="loginPin">PIN</label>
+      <input id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Enter your PIN">
+      <p id="loginErr" class="err"></p>
+      <button id="loginBtn" class="btn primary wide">Log in</button>
+    </div>
+  </section>
+
+  <!-- ===== APP ===== -->
+  <section id="appScreen" class="screen hidden">
+    <header class="topbar">
+      <div>
+        <div class="brand-xs">BRANDAHOLIC</div>
+        <div id="hello" class="hello"></div>
+      </div>
+      <div class="top-actions">
+        <button id="refreshBtn" class="icon-btn" aria-label="Refresh">&#x21bb;</button>
+        <button id="logoutBtn" class="icon-btn" aria-label="Log out">&#x23FB;</button>
+      </div>
+    </header>
+
+    <nav id="viewTabs" class="tabs hidden">
+      <button data-view="mine" class="active">My tasks</button>
+      <button data-view="admin">All staff</button>
+    </nav>
+
+    <div id="adminBar" class="adminbar hidden">
+      <input type="date" id="adminDate">
+      <select id="staffFilter"><option value="">All staff</option></select>
+    </div>
+
+    <div id="sectionTabs" class="seg">
+      <button data-sec="Open" class="active">Store open</button>
+      <button data-sec="Close">Store closing</button>
+    </div>
+
+    <div id="summary" class="summary"></div>
+    <div id="staffTable"></div>
+    <main id="list" class="list"></main>
+    <p id="lastSync" class="foot muted"></p>
+  </section>
+
+  <!-- camera input (shared) -->
+  <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+
+  <!-- photo viewer -->
+  <div id="viewer" class="viewer hidden">
+    <img id="viewerImg" alt="Task photo">
+    <div class="viewer-bar">
+      <a id="viewerLink" target="_blank" rel="noopener">Open in Drive</a>
+      <button id="viewerClose" class="btn">Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
